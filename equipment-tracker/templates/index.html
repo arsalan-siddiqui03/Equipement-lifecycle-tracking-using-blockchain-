@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EquipChain | Equipment Lifecycle Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+
+<body class="landing-body d-flex align-items-center justify-content-center min-vh-100 p-3">
+
+    <div class="container" style="max-width: 1400px;">
+        <div class="text-center mb-5">
+            <span class="badge role-pill-badge px-3 py-2 mb-3">
+                 GANACHE BLOCKCHAIN VERIFIED
+            </span>
+            <h1 class="fw-bold display-6 text-dark-teal mb-2">Equipment Lifecycle Tracker</h1>
+            <p class="text-muted mx-auto" style="max-width: 560px;">
+                Immutable ownership &amp; maintenance provenance for industrial machinery. Select a role below to enter the workspace directly.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- R Manufacturer -->
+            <div class="col-md-6 col-lg-3 role-card-column">
+                <a href="/dashboard?user=manufacturer" class="role-select-card">
+                    <div class="role-card-image role-card-image--manufacturer" aria-hidden="true"></div>
+                    <div class="role-card-content">
+                        <h5 class="role-card-title">Manufacturer</h5>
+                        <span class="role-card-button">Enter Workspace <i class="bi bi-arrow-right ms-1"></i></span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Rahul (1st Buyer) -->
+            <div class="col-md-6 col-lg-3 role-card-column">
+                <a href="/dashboard?user=rahul" class="role-select-card">
+                    <div class="role-card-image role-card-image--rahul" aria-hidden="true"></div>
+                    <div class="role-card-content">
+                        <h5 class="role-card-title">Rahul</h5>
+                        <p class="role-card-description">1st Buyer </p>
+                        <span class="role-card-button">Enter Profile<i class="bi bi-arrow-right ms-1"></i></span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Amit (2nd Buyer) -->
+            <div class="col-md-6 col-lg-3 role-card-column">
+                <a href="/dashboard?user=amit" class="role-select-card">
+                    <div class="role-card-image role-card-image--amit" aria-hidden="true"></div>
+                    <div class="role-card-content">
+                        <h5 class="role-card-title">Amit</h5>
+                        <p class="role-card-description">2nd Buyer </p>
+                        <span class="role-card-button">Enter Profile <i class="bi bi-arrow-right ms-1"></i></span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Kunal (Repairman) -->
+            <div class="col-md-6 col-lg-3 role-card-column">
+                <a href="/dashboard?user=kunal" class="role-select-card">
+                    <div class="role-card-image role-card-image--kunal" aria-hidden="true"></div>
+                    <div class="role-card-content">
+                        <h5 class="role-card-title">Kunal</h5>
+                        <p class="role-card-description">Local Repairman</p>
+                        <span class="role-card-button">Open Scanner </span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

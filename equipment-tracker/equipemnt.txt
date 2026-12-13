@@ -1,0 +1,316 @@
+Problem Statement (Asli Samasya Kya Hai?)
+Industrial machines (jaise CNC machine, generator, commercial AC) me kaun owner raha hai aur kab-kab maintenance hui hai, iska koi bharosemand record nahi hota.
+Second-hand machine bechte waqt purane owners accidents ya kharab repair history chupa sakte hain.
+Agar warranty ke dauran kisi local/unauthorized mechanic se kaam karaya gaya ho, toh naye buyer ko pata nahi chalta ki machine ki warranty void (khatam) ho chuki hai.
+2.Solution (Hamara System Kya Karega?)
+Ek Blockchain-based Equipment Lifecycle Tracker jahan har machine ko ek permanent QR Code milega.
+QR code ke andar machine ka unique URL hoga. Jab bhi koi use scan karega, toh Blockchain se live aur tamper-proof history fetch hokar dikhegi (jise koi edit ya delete nahi kar sakta).
+Smart Validation: Agar authorized service center repair karega toh Verified Tag milega; agar local mechanic karega toh system automatically Warranty Void mark kar dega.
+3.Tech Stack (100% Practical & Easy)
+Layer	Technology	Role in Project
+Blockchain	Ganache (Local Blockchain)	
+Smart Contract	Solidity (via Remix IDE)Core rules (Product add karna, Ownership transfer, Warranty void logic) save karne ke liye.
+Backend	Python (Flask + Web3.py)	Web pages serve karne aur Python se Ganache blockchain par data read/write karne ke liye.
+Database	None (Sirf Blockchain)	Saara record smart contract me store hoga—alag se SQL/MongoDB lagane ki zarurat nahi.
+Frontend & QR	HTML, Bootstrap 5, JS	Mobile-responsive UI ke liye + qrcode.js (QR generate karne ke liye).
+4)UI Screens & Multi-Tab Setup (Ek Laptop + Mobile Demo)
+Alag-alag browser kholne ki zarurat nahi hai—URL Parameters (?user=...) se ek hi Chrome ke 4 tabs me saare roles chalenge:
+1. Home / Login Screen (/):
+4 buttons dikhenge Manufacturer ,Rahul - 1st Buyer ,Amit - 2nd Buyer, Kunal - Repairman  :
+Tab 1: Manufacturer (.../dashboard?user=manufacturer)
+Tab 2: Rahul - 1st Buyer (.../dashboard?user=rahul)
+Tab 3: Amit - 2nd Buyer (.../dashboard?user=amit)
+Tab 4: Kunal - Repairman (.../dashboard?user=kunal) koi jwt authetnciation lvda lsson nhi simple click karege button ko aur uske taraf ka khul jaayega 
+2. Manufacturer Dashboard:
+Create Equipment left side me nav bar vertical me : clic karege toh wahi khulega jisme center me  Form (Name, Serial No., manucafacting date, Provider Name , Warranty years, Next Maintenance Date) form ke niche Generated QR Code button dbayege toh code left me generate hokr dikhega qr pe double touch kjarege toh downadload hojayega
+ek nav bar me rahega usme likha rahega my equpeiments pe touch karega toh cards me dikhege upar dikega equeiemnt name serial number warrenty kitne years amc date aur usi card me, niche show qr code toh fir card niche qr aajayega us card ki info ki jag h pebut udhr downlaod ka option nhi , qr me url rahega ek live jisko scan karne pe
+ek page khulega jha vertical hierachy me upar product ka name provider name, manufactuing date aur in warrenty agr yes rha toh yes likha rahega ar  warrenty period khtm hoaya toh void dkhega
+aur jb aagr koi next prson kahirda product toh ek small arrow iske nihce aayega aur udhr owner name date of purchase warernty valid ?  yes void  aur jb buyer iski serivce ki request krayega aur voh hojayegi toh wahi qr me ek arrw niche aur usme repairmen ka name serice center name date of serice done aur agr voh verified waale se karega toh green box light aur unverified se karega toh yellow me  aur likha rahega unverified se aur next person kahrida toh same aisa hee ayega okay 
+nav bar me ek aur button rahega purchase service reuest idhr bus jb buyer buke liye request bhejga toh idhr same card aayega buss qr ki button nhi rahegi buss accept aur reject do button rahegi kaam karne waali , jo bhi product ki requst aayegi uska card okay detail ke saath 
+3. Owner Dashboard (Rahul / Amit jo rahege unke isme ):
+purchase service reuest: Refresh karne par buying request dikhegi (Accept / Reject) card ke saath aur agr repairing ki reuest rahegi toh accept rejct request card kr saath repairmnent ka name aur product ka name provider name
+My Machines: Owned machines ki list card me machine name warrenty wagera wagera aur show qr same button jidhr genric qr dikhega history dikaheyga jo product ki voh live link se+ card pe hee chipak ke ek line draw karke "Put on Sale" (ON/OFF) toggle button.
+4. QR Scan Page (/product/<id> - Mobile & Laptop dono par khulega): jb bhi user mobile se scan karega qr genric waala toh yeh page khulega
+ Top par "Aheading Verify yourself buss bolne ke liye koi jwt authetntication user passwrod kuch nhi : [Guest / Rahul / Amit / Kunal]" dropdown.
+as Guest kra toh : machine ki hsitory veritical thodi acchi looking manufactoruer se lekr kis kisne kahrida kitni repairing hui wagera  acche thoda card me mobile respovine hona yeh Warranty Valid/Void, aur sbsey upar rahega Maintenance Overdue Alert msg jha agr unverifeid serive hui toh likha rahega warerntyy void due to unverifeid reapiering, agr history me buss itna check karna ki unverified repairment log ek bhi dikha toh void  likah rahe y agr ek bhi unveriefed wala hsitory me n dikh toh buss
+next maintaince on date month , aur agr maintaice me unevrifeid nhi dikhra if else hee rkhna yeh sbko simple complex nhi toh unverrifeid kahi nhi dikhra aur aur agr next maintaince date chle gayi aur hsotry me serivce ka ni dikhra treack toh alert me yellow me aaye maintaince overdue do maintaince  aur jb aajaye maintaince ka toh geen me light next maintaince on ka dikhe alert ).
+agr amit rahul hai toh same chiz buss niche indo me hee Action button (Request to Buy ya Add Maintenance Log) + Niche Vertical Timeline (puri history + Blockchain Tx Hash).
+agr kunal se login kiya toh repairemen kunal ko buying request nhi dikhega kbhi history aur niche me ek action button jiske uspe  add maintance record dikehga button dbayega aur voh current owner ko reuset jaye voh udhr se accpet karega toh 
+toh udhr voh pop uo modal khulega mobile pe vha voh kunal ka name aajeyga auto matically curet date select hoayega timing k  sath jis machine ka qr scan akega uska name provider name aajeyga buss usko ek long text field dikhegi jha voh daalega kya cahnges kiye etc aur submit button dbayega toh voh log me chelge jaayega aur genric qr me niche fir new card aayega kunal ka name date macine name aur text area me jo usne likha tha buss itna hee block chain me log kardena voh generic qr me 
+kunal user ke liye koi dashabord wagera nhi rahega bus qr scan send request wahi wait karega auto referesh hoga bus agr submit request approve hogayi uske baad nhi uske pehle nhi aur wahi pe popup modal chota
+agr amit owner hai toh usko generic waale me reuest to buy button nh dikhega bus add maintace button same for rahul agr owner hai toh suko bhi button nhi dikhega bus add maintaince ka, agr amit owner nhi hai toh usko request to buy button dikhega add maintaince nhi agr rahul owner nhi haitoh usey reeust to buy button dikhega n ki add maintaince smjha simple isowner check lgana  
+agr cuurent owner add maintaincec lkin udhr mobile se karre toh add manitaince ka button srif dikhne ka rahega , jb pc se voh url se login as amit rahul aur curent owner rahega aur my equipement me equeiment card pe ek same agr owner hai toh buy nhi srif addmiantince button dikehga usko touch karega toh ek reqest manufactoruerko jaayegi udhr se voh accept akrega udhr usko current owner name product name warenty valid void dikhega accpet reject karega aur same idhr refresh hoga aur msg aayega add amiantce ki jagh reqesut sent someone will come buss itna no any thing
+5. Live Demo Ka Exact Flow (Step-by-Step)
+1. Setup: Mobile ka Hotspot on karke laptop connect karein. Python Flask ko 0.0.0.0 par chalayein taaki QR code me laptop ka local IP (http://192.168.x.x:5000/product/1) aaye.
+2. Step 1 (Create - Tab 1): Manufacturer "CNC Machine" create karega aur "Put on Sale" ON karega. Screen par QR code aa jayega.
+3. Step 2 (Scan & Request - Mobile 1): Dost ke phone se laptop screen ka QR scan karein -> Dropdown me Rahul select karein -> "Request to Buy" submit karein.
+4. Step 3 (Approve - Tab 1): Manufacturer tab refresh karein -> "Rahul wants to buy produt detail " request ko Accept karein.
+5. Step 4 (Verify Transfer - Tab 2): Rahul wale tab ko refresh karein—machine ab Rahul ke dashboard me dikhegi. manufactur ke isme bhi dikege but ab action hat jaayge uske paas se aur new owner ke my euqeipmetn me dikhega au raction aajayege same agr third owner bna toh second owner ke issey action gayab only show ka card 
+6. Step 5 (Maintenance & Warranty Check - Mobile 2): Apne phone se wahi QR scan karein -> Dropdown me Kunal (Repairman) select karein -> Service log dalein.
+Bonus Demo: Ek baar unverified/local mechanic select karke log dalein aur page refresh karke dikhayein ki kaise upar ka badge turant  WARRANTY VOID ho jaata hai.
+rules: kisi bi login wagera me id passwrod jwt lvda lsson nhi hona, jah jha simple if else check lg skta ha karna bin faaltu complex ni akr na but logic proepr desctipon ke working hona 
+ui aesthtic rahega 
+jb mobile se scan karega qr generic waala toh guest amit rahul manucaturr ko add maintance log button nhi dikahyege rahul amit me se jo bhi us time current owner rahega unko buss reques for maitnace button dikhea current owner ko only amit agr current owern toh usey reuest to aintaince rahul rha toh usey agr voh crrent owner nhi hai toh unhe request to purchase button dikhega
+humko yeh ek pc pe aur mobile se karke dikhana clg level koi bht hifi nhi bnana buss ui accha aur jsaisa btaya waisa proer working 
+no payemnt stuff , htmlcss js pyhton genache slidatry use karna hai 
+6. Viva Me Kaam Aane Wale 3 Sach (No Bluffing)
+QR static hai, data dynamic: QR code change nahi hota jb bhi koi geenrate qr y show qr dbayega toh same qr , uske andar bas product ka URL hota hai jo har scan par blockchain se fresh data lata hai.
+No Payment Gateway: Hum sirf ownership aur maintenance provenance track kar rahe hain, financial transactions project ke scope me nahi hain.
+Why Blockchain: Normal database me admin purani kharab repair history delete kar sakta hai; blockchain me data immutable rehta hai.
+
+------------------------------------------------------------------------------------------------------------------
+# Project Context: EquipChain — Blockchain Equipment Lifecycle & Provenance Tracker
+
+## 1. Project Overview
+A full-stack Web3 prototype that tracks industrial machinery ownership, authorized/unauthorized maintenance, and automatic warranty status using a local Ethereum blockchain (**Ganache**) and **static QR codes** scannable via mobile phone over local Wi-Fi/Hotspot.
+
+## 2. Tech Stack & Architecture
+- **Smart Contract:** Solidity (`^0.8.0`) deployed on **Ganache** (`http://127.0.0.1:7545`, compiled with EVM version `paris`).
+- **Backend:** Python **Flask** (`app.py`, `backend/routes.py`, `backend/blockchain.py`, `backend/config.py`) using **Web3.py** to interact with Ganache (`w3.eth.accounts[0]`) and `qrcode[pil]` (`/api/qr`) to serve crisp offline PNG QR codes.
+- **Frontend:** Vanilla HTML/JS + standalone offline CSS (`static/css/main.css`, `static/css/timeline.css`) and local offline UI bundle (`static/vendor/bootstrap.min.css`, `bootstrap-icons.min.css`, `bootstrap.bundle.min.js`)—zero external CDN dependency.
+- **Networking:** Flask runs on `host="0.0.0.0", port=5000`. `get_local_ip()` auto-detects the laptop's local LAN/Hotspot IP so mobile phones on the same network open `http://<LAPTOP_IP>:5000/product/<equip_id>` upon scanning the QR code.
+
+## 3. Folder Structure (14 Core Files + Offline Vendor)
+- `contracts/EquipmentTracker.sol` — Smart contract storing `Equipment`, `HistoryEvent`, and `RequestItem` structs/mappings.
+- `backend/config.py` — `GANACHE_URL`, `CONTRACT_ADDRESS`, `CONTRACT_ABI`, and `get_local_ip()`.
+- `backend/blockchain.py` — Web3.py contract wrappers + `_compute_alerts()` (checks warranty void, expiry, and overdue maintenance).
+- `backend/routes.py` — HTML routes (`/`, `/dashboard?user=...`, `/product/<equip_id>`) and JSON APIs (`/api/equipments`, `/api/equipment/<id>`, `/api/equipment/create`, `/api/equipment/<id>/toggle-sale`, `/api/requests`, `/api/request/create`, `/api/request/respond`, `/api/maintenance/unverified`, `/api/qr`).
+- `app.py` — Flask entry point.
+- `static/js/qr_handler.js` — Renders QR image via `/api/qr` and handles double-click PNG download.
+- `static/js/dashboard.js` — Sidebar navigation, inline card QR toggle, equipment creation, sale toggle, maintenance requests, and Accept/Reject actions.
+- `static/js/scanner.js` — Mobile QR page logic: role selector dropdown, smart alert banner, vertical timeline rendering, role-based action buttons, and auto-polling modal for Kunal.
+- `static/css/main.css` & `static/css/timeline.css` — Deep-teal (`#395552`) & gold (`#d4a343`) aesthetic theme + color-coded timeline cards.
+- `templates/` — `index.html` (role launcher), `manufacturer.html`, `owner_dashboard.html`, `product.html`.
+
+## 4. Roles & Core Business Rules (Demo Mode — No Login Required)
+1. **Manufacturer:** Registers machines, sets initial `onSale` status, downloads static QR (double-click), and approves/rejects `BUY` requests (when OEM is owner) and `SERVICE_AUTH` requests.
+2. **Rahul (1st Buyer) & Amit (2nd Buyer):**
+   - On Dashboard (`/dashboard?user=rahul` or `amit`): View owned/previously-owned machines, toggle `Put on Sale`, request authorized maintenance (`SERVICE_AUTH`), and approve/reject incoming `BUY` or `SERVICE_UNAUTH` requests.
+   - On Mobile QR Scan (`/product/<id>`): Select role from top dropdown. If `role == currentOwner`, sees **"Request for Maintenance"**. If `role != currentOwner` and `onSale == true`, sees **"Request to Purchase"**.
+3. **Kunal (Local Unverified Repairman):**
+   - On Mobile QR Scan: Sees **"Add Maintenance Record"** -> sends `SERVICE_UNAUTH` request to current owner -> frontend polls `/api/requests` every 2.5s -> once owner clicks **Accept**, a modal unlocks where Kunal submits work details -> calls `addUnverifiedLog()` on Solidity -> **permanently sets `warrantyVoid = true`** and appends a yellow warning card to the timeline.
+4. **Guest:** Read-only public provenance & warranty verification view on QR scan.
+
+## 5. How to Use This Context
+Keep responses concise, direct, and aligned with this exact codebase without altering existing contract signatures or API routes unless requested.
+
+
+---------------------------------------------------------------------------------------------
+
+"Ma'am, industrial machinery (jaise CNC machines, heavy generators, ya commercial chillers) lakhs ya crores ki aati hain. Jab ye machines second-hand market me bikti hain, toh buyer ke paas sirf paper bills hote hain—jinhe easily fake ya edit kiya ja sakta hai."
+• 3 Major Problems (Numbers ke saath):
+	1. Zero Traceability: Ek machine apne 10–15 saal ke lifespan me 3 se 5 owners badalti hai, par unki actual usage aur accident history ka koi verified record nahi rehta.
+	2. Hidden Warranty Void: Industry standard ke hisab se agar 1 se 3 saal ke warranty period me kisi local/unauthorized mechanic se machine khulwa li jaye, toh warranty turant void ho jaati hai. Buyers ko iska pata tab chalta hai jab machine kharab hoti hai.
+	3. Skipped AMC (Annual Maintenance): Heavy machinery ko har 6 se 12 mahine me mandatory servicing chahiye hoti hai. Service skip karne se machine ki efficiency 20–30% tak gir jaati hai, aur purana owner yeh baat chupa kar mehenge daam me machine bech deta hai.
+
+
+Hamara Solution: "Is problem ko solve karne ke liye hum ek Blockchain-Based Equipment Lifecycle & Provenance Tracker bana rahe hain, jahan har machine ki ek Digital Twin Identity (Permanent QR Code) hogi."
+• Key Innovations (Jo Mam ko pasand aayengi):
+	1. Immutable Ownership Chain: Manufacturer se lekar 1st, 2nd, aur 3rd buyer tak—har transfer 2-step consent (Request + Approval) ke baad Blockchain par permanently lock ho jayega.
+	2. Automated Smart-Contract Warranty Check: Humne Smart Contract me rule dala hai ki agar warranty active hai aur kisi unverified/local mechanic ka log enter hua, toh system automatically machine ka status WARRANTY VOID mark kar dega.
+	3. Predictive Maintenance Alert: System manufacturer ki di hui AMC date ko track karega. Agar due date nikal gayi aur service log nahi aaya, toh QR scan karte hi buyer ko Maintenance Overdue Warning dikhegi.
+	4. Static QR, Dynamic Ledger: Machine par laga QR code kabhi change nahi hoga, par har scan par wo Blockchain se 100% real-time aur tamper-proof history fetch karega.
+
+Ma'am, isme humne koi fake simulation nahi rakha hai. Hum Ganache (Local Ethereum Blockchain) par Solidity Smart Contract deploy karenge, aur Python (Flask + Web3.py) ke through real-time transactions execute karenge. Live demo me aap apne phone se QR scan karke real-time ownership transfer aur warranty status change hote hue dekh sakti hain."
+
+
+Agar Mam Puchein: "Isme Blockchain hi kyun? Normal Database kyun nahi?
+Ma'am, ek centralized database (MySQL/Firebase) me company ya current owner database admin se milkar purani accidental repair history delete kar sakta hai. Blockchain humein Immutability (No Edit/Delete) aur Decentralized Trust deta hai, jisse manufacturer, buyer, aur service center—teeno ek hi sachai par bharosa kar sakte hain.
+
+Solidity kya hai aur is project mein iska kya role hai?
+Solidity ek object-oriented programming language hai jo Ethereum par Smart Contracts likhne ke liye use hoti ha
+Humne saare business rules likhe hain—jaise sirf current owner hi sale toggle kar sakta hai, aur jaise hi koi unverified mechanic repair log daalta hai, smart contract automatically warrantyVoid = true kar deta hai.
+
+Ganache kya hai?
+Ganache ek personal local Ethereum blockchain simulator hai jo testing aur development ke liye use hota hai. Real etherum me paise lagte yeh free hai
+
+real Ethereum wagera ki jagah Ganache kyu use kiya?
+Real Ethereum par har transaction ke liye asli paise (Gas fees) lagte hain aur mining mein time lagta hai, jabki Ganache humein 10 free test accounts (100 fake ETH ke saath) aur instant zero-cost transactions deta hai issliye yeh
+
+flask kya hai? 
+Flask ka kya kaam hai ?
+Hamara web server hai jo HTML pages dikhata hai aur mobile QR scan requests handle karta hai.
+
+
+Web3.py kya hai?
+Yeh ek ibrary hai jo Python backend ko Ganache blockchain (http://127.0.0.1:7545) se connect karti hai—contract ke functions call karne aur data read karne ke liye.
+
+
+QR Code static hai ya dynamic?
+QR code 100% static hai. Usme sirf machine ki unique URL (/product/<id>) encoded hoti hai. Jab bhi koi phone se scan karta hai, page live blockchain se latest owner aur history fetch karke dikhata hai—isliye machine par ek hi permanent QR sticker chipka rehta hai.
+
+Har transfer par naya QR banta hai kya? 
+nhi ek hee permananet
+
+Unauthorized repair par Warranty automatically Void kaise hoti hai?
+Jab local mechanic (Kunal) repair log submit karta hai, toh Solidity ke andr rules lgaye hai humne
+smart contract khud warranty ko permanent VOID mark kar deta hai.
+
+
+Mobile se scan karne par laptop ka localhost page phone mein kaise khulra hai?
+Humne Flask server ko host="0.0.0.0" par run kiya hai aur  laptop ka local Wi-Fi/Hotspot IP (192.168.x.x) auto-detect karke QR mein dala hai.
+Jab phone aur laptop same network par hote hain, toh phone seedha laptop ke server se live data fetch kar leta hai.
+
+
+Is project ka Future Scope kya hai?
+Isse real-world mein deploy karne ke liye hum Ganache ki jagah Polygon / Ethereum Testnet use kar sakte hain, MetaMask wallet authentication add kar sakte hain
+jissey yeh scalable aur login authentication proof ba jaaye aur buss deploy and earn
+-------------------------------------------------------------------------------------------------------
+AI Usage : 
+Blockchain ke andar data raw format (hashes aur structs) mein save hota hai, jise AI seedha nahi samajh sakta.
+ab jb bhi user (insight ) button dbata hai toh hum us raw data ko blockchain ki histry se utahte hai backend me function se voh 
+raw data nhi bhejre hai hum, raw bhejne se kuch output aayega nhi usme bht jargons hota hia raw me  
+hun Blockchain se jo raw arrays aur timestamps aate hain, unhe hamara backend ek saaf-suthre JSON format mein convert karta hai , 
+fir strict prompt aur context pass karke direct json nhi  balki ek System Prompt (instructions) ke saath wrap karke bhejte hain.
+ LLM Data ke Base Par Answer Kaise Banata Hai? 
+Hum model ki creativity (temperature) bilkul kam rakhte hain
+fir jab model JSON padhta hai, toh woh negative patterns (jaise totalOwners: 3, Battery Issue, warrantyExpired: true) ko high-risk ke saath correlate karta hai.
+humne Schema Enforce kiya hai taaki llm paragraph me ans n de balki pattern match karke combination wagera lgakr fir output json me hee deta hai 
+
+
+1)Ma'am, hamara Python backend (Flask) Web3.py library ke zariye local Ganache (127.0.0.1:7545) se connect hota hai. 
+Jab user frontend par insight button dbata hai, toh Python functions call karke ownership transfers aur service 
+logs fetch karta hai.
+
+2)Blockchain se aaya raw tuple/struct data LLM seedha nahi samajh sakta. Isliye Python usse ek compact text summary mein serialize karta 
+hai aur ek strict System Prompt ke saath attach karta hai.
+
+3)Python mein humne llama_cpp library ke through apni downloaded Phi-4-mini (Q4_K_M.gguf) file ko load kiya hai. 
+Humne response_format={"type": "json_object"} aur temperature=0.1 set kiya hai, taaki model bina kisi extra text ke sirf valid JSON return kare.
+
+
+Output generate karte waqt humne JSON Schema Constraint lagaya hai, jisse model free-text likhne ke bajay seedha structured 
+JSON (risk_score, verdict) return karta hai.
+
+awab dete waqt in 4 shabdon ka use zaroor karein:
+1. 4-bit Quantization (Q4_K_M): "Bina GPU ke laptop CPU par chalane ke liye 4-bit quantized model use kiya hai.
+2.Temperature = 0.1): "Taaki har baar accurate aur consistent risk score mile.
+-------------------------------------------------------------------------------------------------------
+
+steps :
+
+Ganache Install & Start Karo
+
+• Us system mein Ganache install karke open karo aur QUICKSTART dabao.
+• Upar top bar mein verify karo: RPC SERVER: HTTP://127.0.0.1:7545 chal raha ho.
+
+2) Browser mein https://app.remix.live 
+Top Bar mein Create dropdown par click karo -> New file  -->
+contracts folder par Right-Click karo -> New File -->EquipmentTracker.sol
+
+EquipmentTracker.sol khulte hi center editor mein apna EquipmentTracker.sol code paste kar do
+Blue button Compile EquipmentTracker.sol dabao.
+
+Remix mein left side Solidity Compiler --> setting -->EVM Version
+osaka hoga) -> Usse badal kar paris
+
+Left icon strip mein Deploy & Run Transactions (Ethereum diamond logo) par click karo.
+Remix VM par click karo (dropdown khulega)-->Custom - External Http Provider  
+http://127.0.0.1:7545 daalo --> Account 1 (0x5B3...) change hokar tumhare Ganache ka account ban jayega.
+
+ 
+
+4. Compile EquipmentTracker.sol dabao.
+5. Phir Deploy & Run Transactions tab mein jaakar Deploy
+
+
+Contract Address Paste Karo:
+	• Remix mein left panel ke neeche Deployed Contracts section mein EQUIPMENTTRACKER AT 0X... dikh raha hoga.copy
+	
+	• Apne VS Code mein backend/config.py kholo aur CONTRACT_ADDRESS = "0x..." mein paste karke save (Ctrl + S) kar lo.
+
+pip install flask web3 qrcode[pil]
+
+python app.py
+
+========================================================================================================================================
+
+========================================================================================================================================
+
+========================================================================================================================================
+
+========================================================================================================================================
+a.	Aim: To design and develop a decentralized, tamper-proof Equipment Lifecycle and Provenance Tracking system (EquipChain) using Ethereum Blockchain (Solidity & Ganache), Python Flask, and static QR code integration to ensure transparent ownership transfer, verified maintenance logging, and automated smart-contract warranty validation for industrial machinery.
+
+     b. Introduction: High-value industrial machinery—such as CNC machines, heavy generators, and commercial chillers—frequently changes ownership over a 10 to 15-year lifespan. Currently, equipment provenance and service records rely on paper bills and centralized databases, which are easily forged, altered, or lost. As a result, second-hand buyers face major blind spots, including hidden accident histories, skipped Annual Maintenance Contracts (AMC), and unknowingly voided warranties caused by unauthorized local repairs.
+To solve this trust gap, this project presents EquipChain, a decentralized Equipment Lifecycle and Provenance Tracker built on Ethereum Blockchain (Solidity & Ganache), Python Flask, and static QR codes. Every machine is assigned a permanent QR code acting as its digital twin. Scanning the QR code via a mobile device dynamically retrieves tamper-proof ledger data—enforcing transparent two-step ownership transfers, logging verified versus unverified maintenance, and automatically updating warranty status through smart contract rules.
+
+
+
+
+
+     c. Objective: Immutable Ownership Tracking: Establish a permanent, tamper-proof ownership history from the manufacturer to subsequent buyers through a two-step request-and-approval smart contract workflow.
+•	Automated Warranty Validation: Enforce self-executing smart contract rules that automatically mark a machine's warranty as VOID if an unauthorized repair is logged during the active warranty period.
+•	Proactive Maintenance & Risk Alerts: Automatically detect and highlight overdue Annual Maintenance Contracts (AMC), expired warranties, and voided statuses upon scanning.
+•	Zero-Dependency Mobile Provenance: Provide instant, real-time lifecycle verification on mobile devices using offline-generated static QR codes over a local Wi-Fi/Hotspot network.
+
+    d. Scope of problem: 
+•	Target Assets: High-value industrial machinery (CNC machines, commercial chillers, heavy generators) traded in the secondary market over a 10–15 year lifespan. 
+•	Core Issues Addressed: Eliminates fake paper invoices, hidden accidental repairs, unrecorded ownership transfers, skipped Annual Maintenance Contracts (AMC), and concealed warranty voiding caused by unauthorized local mechanics.
+
+
+
+
+
+4. Research Methodology to be employed:
+ A. Experimental Set-Up: 
+
+• Frontend & Offline UI: Developed with HTML5, Vanilla JavaScript, and locally bundled Bootstrap assets—eliminating external CDN or internet dependencies.
+• Mobile Testing Setup: The host system auto-detects its local LAN/Hotspot IP address (get_local_ip()), enabling mobile devices on the same Wi-Fi network to scan static QR codes and execute live role-based blockchain transactions (http://<LAPTOP_IP>:5000/product/<equip_id>).
+
+
+Measurement Techniques
+
+• Tamper-Proof Data Check: Testing that once ownership transfers or repair records are saved on the Ganache blockchain, they cannot be edited or deleted by any user.
+• Automatic Warranty Rule Check: Verifying that the smart contract automatically marks the warranty as VOID as soon as an unverified local mechanic adds a repair record during the warranty period.
+• Maintenance & Expiry Alert Accuracy: Checking if the system correctly flags Overdue Maintenance and Expired Warranty warnings on the mobile screen based on the machine's due dates.
+• Speed & Mobile Sync Testing: Measuring how fast blockchain transactions confirm on Ganache and checking that mobile QR scans load the updated machine history quickly over local Wi-Fi/Hotspot (including the 2.5-second auto-refresh when a repair request is approved).
+
+
+
+
+Proposed Plan of Work (Time Phasing)
+
+
+Phase-I: [7th Semester] — Research, Design & Smart Contract Prototyping
+
+• Month 1 (Literature Review & Requirement Analysis): Study existing industrial asset tracking gaps, paper-based fraud issues, and blockchain traceability frameworks; finalize stakeholder roles (Manufacturer, Owner, Local Technician, Guest).
+• Month 2 (System Architecture & Workflow Design): Design the end-to-end "Static QR, Dynamic Ledger" architecture, two-step ownership transfer flow, and automated warranty-void logic.
+• Month 3 (Environment Setup & Smart Contract Development): Set up the local Ethereum test environment (Ganache) and write the core Solidity (^0.8.0) smart contract (EquipmentTracker.sol) defining equipment registration, history logs, and warranty rules.
+• Month 4 (Initial Backend Integration & Phase-I Review): Connect the smart contract to a basic Python Flask server using Web3.py, verify core blockchain transactions, and submit the Phase-I progress report.
+
+Phase-II: [8th Semester] — Full-Stack Integration, Testing & Final Deployment
+
+• Month 1 (Frontend & Offline QR Module): Develop the role-based dashboards (Manufacturer, Owner) and mobile QR scanner UI with zero-CDN offline assets, plus automated static PNG QR generation (qrcode[pil]).
+• Month 2 (Smart Alerts & Real-Time Sync): Implement automated warranty-void triggers (addUnverifiedLog()), AMC overdue alerts (_compute_alerts()), and 2.5-second live polling for repair approvals.
+• Month 3 (Local Network Testing & Validation): Test multi-device QR scanning over local Wi-Fi/Hotspot (get_local_ip()), validate tamper-resistance, and verify transaction speed across edge cases.
+• Month 4 (Documentation & Final Viva): Compile final project thesis, prepare live demonstration scenarios, and complete final presentation.
+
+
+4. Research Methodology to be employed:
+ A. Experimental Set-Up: 
+•	A local Ethereum test network is configured using Ganache (http://127.0.0.1:7545)
+
+•	Smart Contract Written in Solidity (^0.8.0) (EquipmentTracker.sol) to store immutable Equipment, HistoryEvent, and RequestItem records on-chain and enforce automated business rules (2-step ownership transfer and automatic warranty Void triggers
+
+•	Built using Python Flask (host="0.0.0.0", port=5000) connected to Ganache via Web3.py. The qrcode[pil] library generates offline static PNG QR codes linked to the machine's unique ID.
+
+
+
+
+
+6. References:
+[1] NFT-based Traceability and Ownership Management of Medical Devices, IEEE Access, 2022   |   https://www.researchgate.net/publication/365931926_NFT-based_Traceability_and_Ownership_Management_of_Medical_Devices
+
+[2] Role of Blockchain Technology in Supply Chain Management, IEEE Access, 2024 
+
+[3] Smart Contracts in Blockchain Technology: A Critical Review, Journal: MDPI Information, 2023 | https://www.mdpi.com/2071-1050/13/19/11057
+
+[4] Blockchain-Based Traceability for Anti-Counterfeit in Cross-Border E-Commerce, ournal: MDPI Sustainability, 2021 |  https://www.mdpi.com/2071-1050/13/19/11057
+
+[5] Web3.py Documentation — Official Python library reference for connecting backends to Ethereum nodes and executing smart contract calls | https://web3py.readthedocs.io/en/stable/
+
+[6] Flask Web Framework Documentation — Official documentation for building lightweight Python web servers and REST APIs. | https://flask.palletsprojects.com/en/stable/
+
+
+

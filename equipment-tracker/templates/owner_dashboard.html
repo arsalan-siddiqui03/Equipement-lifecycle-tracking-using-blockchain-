@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ user | upper }} Workspace | EquipChain</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+
+<body class="app-shell">
+
+    <div class="d-flex min-vh-100">
+        
+        <aside class="sidebar-panel d-flex flex-column justify-content-between p-4">
+            <div>
+                     <div class="text-center pb-4 mb-4 border-bottom border-secondary border-opacity-25">
+                  
+                    <h6 class="text-white fw-bold mb-0 letter-spacing-1">{{ user | upper }}</h6>
+                    <small class="text-white-50">Equipment Owner &amp; Buyer</small>
+                </div>
+
+              
+                <nav class="nav flex-column gap-2">
+                    <button class="sidebar-btn active" onclick="showSection('sec-machines', this)">
+                   MY Equipment
+                    </button>
+                    <button class="sidebar-btn d-flex justify-content-between align-items-center" onclick="showSection('sec-requests', this)">
+                        <span>PURCHASE / SERVICE REQUESTS</span>
+                        <span id="owner-req-badge" class="badge bg-gold text-dark rounded-pill">0</span>
+                    </button>
+                </nav>
+            </div>
+
+           
+        </aside>
+
+       
+        <main class="flex-grow-1 p-4 p-lg-5 main-canvas">
+
+            <!-- MY MACHINES -->
+            <section id="sec-machines" class="dash-section">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h4 class="fw-bold text-dark-teal mb-1">My Equipment  ({{ user | capitalize }})</h4>
+                        <p class="text-muted small mb-0">Manage your owned machinery, update resale availability, or request authorized service.</p>
+                    </div>
+                    <button class="btn btn-sm btn-outline-dark-teal" onclick="loadDashboardData()">
+                       Refresh
+                    </button>
+                </div>
+
+                <div id="owner-machine-list" class="d-flex flex-column gap-3"></div>
+            </section>
+
+
+
+
+
+            <!-- INCOMING REQUESTS -->
+            <section id="sec-requests" class="dash-section d-none">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h4 class="fw-bold text-dark-teal mb-1">Purchase &amp; Maintenance Approvals</h4>
+                        <p class="text-muted small mb-0">Review and approve subsequent buyer purchases or local service provider access</p>
+                    </div>
+                    <button class="btn btn-sm btn-outline-dark-teal" onclick="loadDashboardData()">
+                        Refresh
+                    </button>
+                </div>
+
+                <div id="owner-request-list" class="d-flex flex-column gap-3"></div>
+            </section>
+
+        </main>
+    </div>
+       <script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
+      <script src="{{ url_for('static', filename='js/qr_handler.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+ <script>
+        const CURRENT_USER = "{{ user }}".toLowerCase();
+
+        async function loadDashboardData() {
+            
+
+            const eqRes = await fetch("/api/equipments");
+            const eqData = await eqRes.json();
+            const machineList = document.getElementById("owner-machine-list");
+            machineList.innerHTML = "";
+
+            let foundAny = false;
+
+            if (eqData.success && eqData.equipments.length > 0) {
+                eqData.equipments.forEach(eq => {
+                    const isCurrentOwner = eq.currentOwner.toLowerCase() === CURRENT_USER;
+                    const wasPreviousOwner = !isCurrentOwner && eq.history.some(
+                        h => h.eventType === "TRANSFER" && h.actorName.toLowerCase() === CURRENT_USER
+                    );
+
+                    if (!isCurrentOwner && !wasPreviousOwner) return;
+                    foundAny = true;
+
+                    const qrUrl = `${eqData.baseUrl}/product/${eq.id}`;
+
+                    const controlsHtml = isCurrentOwner
+                        ? `
+                            <div class="d-flex flex-column gap-2 w-100">
+                                <div class="d-flex align-items-center justify-content-between gap-2">
+                                    <button id="qr-btn-${eq.id}" class="btn btn-gold btn-sm px-3 fw-semibold flex-grow-1"
+                                        onclick="toggleCardQR(${eq.id}, '${qrUrl}')">
+                                        Show QR Code
+                                    </button>
+                                    <div class="form-check form-switch mb-0 ms-2">
+                                        <input class="form-check-input" type="checkbox" ${eq.onSale ? "checked" : ""}
+                                            onchange="handleToggleSale(${eq.id})">
+                                        <label class="form-check-label small fw-semibold text-dark-teal">Put on Sale</label>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-dark-teal w-100 fw-semibold"
+                                    onclick="handleOwnerMaintenanceRequest(${eq.id}, '${CURRENT_USER}', this)">
+                                    <i class="bi bi-wrench-adjustable me-1"></i> Request Maintenance
+                                </button>
+                            </div>
+                          `
+                        : `
+                            <div class="text-md-end">
+                                <span class="badge bg-secondary mb-2 d-block">Sold / Transferred to ${eq.currentOwner.toUpperCase()}</span>
+                                <button id="qr-btn-${eq.id}" class="btn btn-outline-secondary btn-sm px-3"
+                                    onclick="toggleCardQR(${eq.id}, '${qrUrl}')">
+                                    Show QR Code
+                                </button>
+                            </div>
+                          `;
+
+                    const card = document.createElement("div");
+                    card.className = "clean-card p-4";
+                    card.innerHTML = `
+                        <div class="row align-items-center g-3">
+                            <div class="col-md-7" id="info-box-${eq.id}">
+                                <div class="d-flex align-items-center gap-2 mb-1">
+                                    <h5 class="fw-bold text-dark-teal mb-0">${eq.name}</h5>
+                                    <span class="badge ${eq.warrantyStatus === 'VALID' ? 'bg-success' : 'bg-danger'}">
+                                        Warranty: ${eq.warrantyStatus}
+                                    </span>
+                                </div>
+                                <div class="row small text-muted mt-2 g-2">
+                                    <div class="col-sm-4"><strong>Serial No:</strong> ${eq.serialNo}</div>
+                                    <div class="col-sm-4"><strong>Provider:</strong> ${eq.providerName}</div>
+                                    <div class="col-sm-4"><strong>Next AMC:</strong> ${eq.nextMaintenanceDate}</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-7 text-center d-none" id="qr-box-${eq.id}">
+                                <div class="d-inline-block p-2 border rounded bg-white">
+                                    <div id="qr-canvas-${eq.id}"></div>
+                                </div>
+                                <div class="small text-muted mt-1">Scan to view live blockchain history</div>
+                            </div>
+
+                            <div class="col-md-5 border-start-md ps-md-4 d-flex align-items-center justify-content-md-end">
+                                ${controlsHtml}
+                            </div>
+                        </div>
+                    `;
+                    machineList.appendChild(card);
+                });
+            }
+
+            if (!foundAny) {
+                machineList.innerHTML = `<div class="clean-card p-4 text-center text-muted">No machines owned yet. Scan an equipment QR on mobile to request a purchase!</div>`;
+            }
+
+            
+            const reqRes = await fetch("/api/requests");
+            const reqData = await reqRes.json();
+            const reqList = document.getElementById("owner-request-list");
+            reqList.innerHTML = "";
+
+            const pendingReqs = (reqData.requests || []).filter(
+                r => r.targetOwner === CURRENT_USER && r.status === "PENDING"
+            );
+            document.getElementById("owner-req-badge").innerText = pendingReqs.length;
+
+            if (pendingReqs.length > 0) {
+                pendingReqs.forEach(r => {
+                    const isBuy = r.reqType === "BUY";
+                    const titleText = isBuy
+                        ? `${r.requester.toUpperCase()} wants to buy this machine`
+                        : `Repairman ${r.requester.toUpperCase()} requested maintenance access`;
+
+                    const card = document.createElement("div");
+                    card.className = "clean-card p-4";
+                    card.innerHTML = `
+                        <div class="row align-items-center g-3">
+                            <div class="col-md-8">
+                                <span class="badge ${isBuy ? 'bg-primary' : 'bg-warning text-dark'} mb-2">
+                                    ${isBuy ? 'PURCHASE REQUEST' : 'REPAIRMAN SERVICE REQUEST'}
+                                </span>
+                                <h6 class="fw-bold text-dark-teal mb-1">${titleText}</h6>
+                                <div class="small text-muted">
+                                    <strong>Machine:</strong> ${r.equipName} &nbsp;|&nbsp;
+                                    <strong>Provider:</strong> ${r.providerName} &nbsp;|&nbsp;
+                                    <strong>Serial:</strong> ${r.serialNo}
+                                </div>
+                            </div>
+                            <div class="col-md-4 d-flex justify-content-md-end gap-2">
+                                <button class="btn btn-gold btn-sm px-3 fw-semibold" onclick="handleRespondRequest(${r.reqId}, true)">
+                                    Accept
+                                </button>
+                                <button class="btn btn-outline-danger btn-sm px-3 fw-semibold" onclick="handleRespondRequest(${r.reqId}, false)">
+                                    Reject
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    reqList.appendChild(card);
+                });
+            } else {
+                reqList.innerHTML = `<div class="clean-card p-4 text-center text-muted">No pending requests right now.</div>`;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", loadDashboardData);
+    </script>
+</body>
+</html>

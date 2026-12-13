@@ -1,0 +1,101 @@
+
+
+#timeline-container {
+    position: relative;
+    padding: 0.25rem 0;
+}
+
+.timeline-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin: 0.45rem auto;
+    border-radius: 50%;
+    background-color: #eef2f1;
+    border: 1.5px solid #cbd6d3;
+    color: #395552;
+    font-size: 1.125rem;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(43, 66, 63, 0.08);
+    transition: transform 0.2s ease;
+}
+
+.timeline-card {
+    position: relative;
+    border-radius: 14px !important;
+    border-left: 5px solid #395552;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.timeline-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(43, 66, 63, 0.1) !important;
+}
+
+.card-neutral {
+    background-color: #f6f8f8;
+    border-left-color: #395552;
+    border: 1px solid #dce3e1;
+    border-left-width: 5px;
+}
+
+.card-transfer {
+    background-color: #f2f6fb;
+    border: 1px solid #d5e2f2;
+    border-left: 5px solid #2c5e9e;
+}
+
+.card-verified {
+    background-color: #eaf7ef;
+    border: 1px solid #bce3cb;
+    border-left: 5px solid #1e874b;
+}
+
+.card-unverified {
+    background-color: #fff9e6;
+    border: 1px solid #f5dfa3;
+    border-left: 5px solid #d4a343;
+}
+
+
+@keyframes slideFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.timeline-card {
+    animation: slideFadeIn 0.28s ease forwards;
+}
+
+.timeline-card strong {
+    font-size: 0.875rem;
+    letter-spacing: 0.3px;
+    color: #1f2e2c;
+}
+
+.timeline-card .badge {
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 0.35em 0.65em;
+    border-radius: 50px;
+}
+
+@media (max-width: 575.98px) {
+    .timeline-card {
+        padding: 0.85rem 1rem !important;
+    }
+
+    .timeline-arrow {
+        width: 30px;
+        height: 30px;
+        font-size: 1rem;
+    }
+}

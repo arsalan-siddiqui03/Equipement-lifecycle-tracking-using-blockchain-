@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Equipment Provenance | EquipChain</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/timeline.css') }}">
+</head>
+
+<body class="scanner-body py-3 px-2 px-sm-3">
+
+    <div class="container" style="max-width: 540px;">
+
+        <div class="dark-accent-card p-3 mb-3 d-flex justify-content-between align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <a href="/" class="text-white-50 text-decoration-none" title="Home">
+                   
+                </a>
+                <div>
+                    <div class="text-white fw-bold small mb-0">Verify Yourself</div>
+                    <div class="text-white-50 text-xs">Select Role (Demo)</div>
+                </div>
+            </div>
+
+            <select id="role-selector" class="form-select form-select-sm w-auto fw-semibold" onchange="onRoleChange()">
+                <option value="guest">Guest</option>
+                <option value="rahul">Rahul (1st Buyer)</option>
+                <option value="amit">Amit (2nd Buyer)</option>
+                <option value="kunal">Kunal (Repairman)</option>
+                <option value="manufacturer">Manufacturer</option>
+            </select>
+        </div>
+
+        <div id="alert-banner" class="alert alert-secondary text-center fw-semibold shadow-sm mb-3">
+            Loading live blockchain status...
+        </div>
+
+        <div class="clean-card p-4 mb-3">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                <div>
+                    <span class="badge bg-light text-dark border mb-1" id="prod-serial">---</span>
+                    <h4 class="fw-bold text-dark-teal mb-0" id="prod-name">Loading Machine...</h4>
+                </div>
+                <div class="text-end">
+                    <div class="small text-muted mb-1">In Warranty?</div>
+                    <span id="prod-warranty-badge" class="badge bg-secondary">---</span>
+                </div>
+            </div>
+
+            <div class="row g-2 small border-top pt-3">
+                <div class="col-6">
+                    <span class="text-muted d-block">Provider </span>
+                    <strong class="text-dark" id="prod-provider">---</strong>
+                </div>
+                <div class="col-6">
+                    <span class="text-muted d-block">Manufacturing Date</span>
+                    <strong class="text-dark" id="prod-mfg">---</strong>
+                </div>
+                <div class="col-12 mt-2 pt-2 border-top d-flex justify-content-between align-items-center">
+                    <span class="text-muted">Current Verified Owner:</span>
+                    <span class="badge bg-dark-teal px-3 py-1" id="prod-owner">---</span>
+                </div>
+            </div>
+
+            <div id="role-action-area" class="mt-3 pt-2 border-top"></div>
+        </div>
+        <div class="clean-card p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold text-dark-teal mb-0">
+                    <i class="bi bi-diagram-3-fill me-1"></i> Immutable Equipment History
+                </h6>
+               
+            </div>
+
+            <div id="timeline-container" class="d-flex flex-column"></div>
+        </div>
+
+    </div>
+
+    <button id="insights-edge-btn" class="insights-edge-tab d-none" onclick="toggleInsightsDrawer(true)">
+        <i class="bi bi-speedometer2 me-1"></i> Insights
+    </button>
+
+    <div id="insights-backdrop" class="insights-backdrop d-none" onclick="toggleInsightsDrawer(false)"></div>
+    <aside id="insights-drawer" class="insights-drawer">
+        <div class="dark-accent-card rounded-0 p-3 d-flex justify-content-between align-items-center">
+            <div>
+                <h6 class="text-white fw-bold mb-0"><i class="bi bi-graph-up-arrow text-warning me-1"></i> Machine Analytics</h6>
+                <small class="text-white-50" style="font-size: 0.72rem;">Powered by Mini Q5 Ai Model</small>
+            </div>
+            <button class="btn btn-sm btn-outline-light px-2 py-0" onclick="toggleInsightsDrawer(false)">&times;</button>
+        </div>
+
+        <div class="p-3 d-flex flex-column gap-3 overflow-auto" style="height: calc(100vh - 64px);">
+
+            <div class="clean-card p-3 text-center">
+                <div class="small fw-bold text-dark-teal mb-2">Machine Health Score</div>
+                <div id="health-loading" class="small text-muted py-4" role="status">AI is calculating health score...</div>
+                <div id="health-details" class="d-none">
+                    <svg viewBox="0 0 200 115" width="190" height="110" class="mx-auto d-block">
+                        <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#e2e8e6" stroke-width="16" stroke-linecap="round"/>
+                        <path id="gauge-arc" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1e874b" stroke-width="16"
+                              stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"
+                              style="transition: stroke-dashoffset 0.5s ease, stroke 0.3s ease;"/>
+                        <line id="gauge-needle" x1="100" y1="100" x2="100" y2="32" stroke="#1f2e2c" stroke-width="3"
+                              stroke-linecap="round" style="transform-origin: 100px 100px; transform: rotate(-90deg); transition: transform 0.5s ease;"/>
+                        <circle cx="100" cy="100" r="6" fill="#d4a343"/>
+                        <text id="gauge-score-text" x="100" y="82" text-anchor="middle" font-size="18" font-weight="800" fill="#1f2e2c">--%</text>
+                    </svg>
+                    <div id="gauge-label" class="small text-muted mt-1">Evaluating condition...</div>
+                </div>
+            </div>
+
+            <div id="verdict-card" class="clean-card p-3 d-none">
+                <div id="verdict-heading" class="small fw-bold text-dark-teal mb-2">Should You Buy?</div>
+                <div id="verdict-loading" class="small text-muted py-2" role="status">AI is Suggesting...</div>
+                <div id="verdict-details" class="d-none">
+                    <div id="verdict-badge" class="badge bg-secondary px-3 py-2 mb-2 w-100 text-center" style="font-size: 0.85rem;">---</div>
+                    <p id="verdict-reason" class="small text-muted mb-0" style="line-height: 1.4;">---</p>
+                </div>
+            </div>
+
+            <div id="risk-card" class="clean-card p-3 d-none">
+                <div id="risk-loading" class="small text-muted py-2" role="status">AI is calculating probabilities...</div>
+                <div id="risk-details" class="d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="small fw-bold text-dark-teal">Breakdown Risk Soon</span>
+                        <span id="risk-pct-text" class="small fw-bold text-danger">--%</span>
+                    </div>
+                    <div class="risk-track rounded-pill overflow-hidden mb-1">
+                        <div id="risk-fill-bar" class="risk-fill h-100 rounded-pill" style="width: 0%;"></div>
+                    </div>
+                    <div class="d-flex justify-content-between text-muted" style="font-size: 0.7rem;">
+                        <span>Low</span><span>Moderate</span><span>Critical</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Value & Trust Depreciation Area Chart -->
+            <div id="curve-card" class="clean-card p-3 d-none">
+                <div id="curve-loading" class="small text-muted py-2" role="status">AI is calculating probabilities...</div>
+                <div id="curve-details" class="d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="small fw-bold text-dark-teal">Value &amp; Trust Curve</span>
+                        <span id="current-val-pill" class="badge bg-light text-dark border">--% Value</span>
+                    </div>
+                    <svg id="depreciation-svg" viewBox="0 0 260 110" width="100%" height="110"></svg>
+                </div>
+            </div>
+
+        </div>
+    </aside>
+
+    <div class="modal fade" id="kunalLogModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header dark-accent-card text-white border-0">
+                    <h6 class="modal-title fw-bold">
+                        <i class="bi bi-tools text-warning me-2"></i> Log Maintenance Record
+                    </h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form onsubmit="submitKunalMaintenanceLog(event)">
+                    <div class="modal-body p-4">
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label class="form-label small text-muted mb-1">Repairman</label>
+                                <input type="text" id="modal-repairman" class="form-control form-control-sm bg-light" readonly>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small text-muted mb-1">Date &amp; Time</label>
+                                <input type="text" id="modal-datetime" class="form-control form-control-sm bg-light" readonly>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small text-muted mb-1">Machine Name</label>
+                                <input type="text" id="modal-machine" class="form-control form-control-sm bg-light" readonly>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label small text-muted mb-1">Provider Name</label>
+                                <input type="text" id="modal-provider" class="form-control form-control-sm bg-light" readonly>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label small fw-semibold text-dark-teal">Work Done / Parts Changed</label>
+                            <textarea id="modal-work-details" class="form-control" rows="3"
+                                placeholder="Describe repairs, parts replaced, or servicing performed..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0 px-4 pb-4">
+                        <button type="submit" id="modal-submit-btn" class="btn btn-gold w-100 fw-semibold">
+                            Submit Maintenance Log
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-meta" data-equip-id="{{ equip_id }}" data-initial-role="{{ initial_role }}" class="d-none"></div>
+
+    <script>
+        const metaEl = document.getElementById("page-meta");
+        const EQUIP_ID = parseInt(metaEl.dataset.equipId, 10);
+        const INITIAL_ROLE = metaEl.dataset.initialRole;
+    </script>
+    <script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+</body>
+</html>

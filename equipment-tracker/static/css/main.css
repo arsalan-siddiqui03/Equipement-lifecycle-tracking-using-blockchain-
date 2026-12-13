@@ -1,0 +1,513 @@
+/* =========================================================
+   EquipChain — Main Aesthetic Stylesheet (PART 1 of 4)
+   Typography (Playfair Display), Color Variables & Base Surfaces
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@700&display=swap');
+
+:root {
+    --font-body: 'Playfair Display', Georgia, serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --teal-deep: #395552;
+    --teal-darker: #2b423f;
+    --gold-accent: #d4a343;
+    --gold-hover: #bf8f32;
+    --bg-canvas: #eef2f1;
+    --card-surface: #ffffff;
+    --text-primary: #1f2e2c;
+    --text-muted: #6c7c79;
+    --border-soft: #dce3e1;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6, .brand-serif {
+    font-family: var(--font-body);
+    letter-spacing: 0.2px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+}
+
+h3 {
+    font-size: 1.75rem;
+}
+
+h4 {
+    font-size: 1.5rem;
+}
+
+h5 {
+    font-size: 1.25rem;
+}
+
+h6 {
+    font-size: 1.125rem;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+.small {
+    font-size: var(--font-size-sm) !important;
+}
+
+.fw-semibold {
+    font-weight: 700 !important;
+}
+
+.text-xs {
+    font-size: var(--font-size-xs);
+}
+
+.btn {
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.btn-sm {
+    font-size: var(--font-size-xs);
+}
+
+.display-6 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    line-height: 1.2;
+}
+
+.landing-body,
+.app-shell,
+.scanner-body {
+    background-color: var(--bg-canvas);
+}
+
+.main-canvas {
+    background-color: var(--bg-canvas);
+    overflow-x: hidden;
+}
+
+.text-dark-teal {
+    color: var(--teal-deep) !important;
+}
+
+.bg-dark-teal {
+    background-color: var(--teal-deep) !important;
+    color: #ffffff !important;
+}
+
+.bg-gold {
+    background-color: var(--gold-accent) !important;
+}
+/* =========================================================
+   EquipChain — Main Aesthetic Stylesheet (PART 2 of 4)
+   Paste directly below Part 1
+   Left Dark-Teal Sidebar, Profile Avatar & Vertical Navigation Buttons
+   ========================================================= */
+
+.sidebar-panel {
+    width: 265px;
+    min-width: 265px;
+    background: linear-gradient(180deg, var(--teal-deep) 0%, var(--teal-darker) 100%);
+    color: #ffffff;
+    box-shadow: 4px 0 20px rgba(31, 46, 44, 0.08);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.profile-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 2px solid var(--gold-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.letter-spacing-1 {
+    letter-spacing: 1.2px;
+}
+
+.sidebar-btn {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.78);
+    padding: 0.78rem 1rem;
+    border-radius: 12px;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    transition: all 0.2s ease;
+}
+
+.sidebar-btn i {
+    color: var(--gold-accent);
+    font-size: 1rem;
+}
+
+.sidebar-btn:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+.sidebar-btn.active {
+    background-color: var(--bg-canvas);
+    color: var(--teal-deep);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.sidebar-btn.active i {
+    color: var(--teal-deep);
+}
+/* =========================================================
+   EquipChain — Main Aesthetic Stylesheet (PART 3 of 4)
+   Paste directly below Part 2
+   Aesthetic Cards, Landing Role Cards & Gold / Teal Buttons
+   ========================================================= */
+
+.clean-card {
+    background-color: var(--card-surface);
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    box-shadow: 0 6px 22px rgba(43, 66, 63, 0.05);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.clean-card:hover {
+    box-shadow: 0 10px 28px rgba(43, 66, 63, 0.09);
+}
+
+.dark-accent-card {
+    background: linear-gradient(145deg, var(--teal-deep) 0%, var(--teal-darker) 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 10px 26px rgba(43, 66, 63, 0.18);
+}
+
+.role-pill-badge {
+    background-color: rgba(57, 85, 82, 0.1);
+    color: var(--teal-deep);
+    border: 1px solid rgba(57, 85, 82, 0.22);
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.6px;
+}
+
+.role-select-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    width: 100%;
+    max-width: 350px;
+    min-height: 430px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #181818;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.role-select-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.58);
+}
+
+.role-select-card:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}
+
+.role-card-image {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 60%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.role-card-image::before,
+.role-card-image::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+}
+
+.role-card-image::before {
+    background-image: var(--role-card-image);
+    background-position: center;
+    background-size: cover;
+    transition: transform 0.3s ease;
+}
+
+.role-card-image::after {
+    background: linear-gradient(to bottom, rgba(24, 24, 24, 0) 40%, #181818 100%);
+}
+
+.role-card-image--manufacturer {
+    --role-card-image: url("https://i.pinimg.com/736x/20/87/b6/2087b63ad7bf2afa5f0221d875c74a37.jpg");
+}
+
+.role-card-image--rahul {
+    --role-card-image: url("	https://i.pinimg.com/736x/7e/a0/38/7ea038488e43e5fec504d17fedc52723.jpg");
+}
+
+.role-card-image--amit {
+    --role-card-image: url("	https://i.pinimg.com/1200x/61/f2/31/61f2317b8d157808e72788b092d1e9ec.jpg");
+}
+
+.role-card-image--kunal {
+    --role-card-image: url("https://i.pinimg.com/736x/f1/5f/f1/f15ff17f21805b29c458c340153f9502.jpg");
+}
+
+.role-select-card:hover .role-card-image::before {
+    transform: scale(1.05);
+}
+
+.role-card-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 24px;
+    text-align: center;
+}
+
+.role-card-title {
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-family: 'Oswald', 'Arial Narrow', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.role-card-description {
+    display: -webkit-box;
+    max-width: 100%;
+    margin: 0 0 18px;
+    overflow: hidden;
+    color: #cccccc;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.role-card-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 37px;
+    padding: 8px 24px;
+    border: 0;
+    border-radius: 50px;
+    background-color: #ffffff;
+    color: #181818;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: opacity 0.3s ease, box-shadow 0.3s ease;
+}
+
+.role-select-card:hover .role-card-button {
+    opacity: 0.92;
+    box-shadow: 0 0 16px rgba(255, 255, 255, 0.22);
+}
+
+@media (min-width: 768px) {
+    .role-card-column {
+        width: 50%;
+    }
+}
+
+@media (min-width: 1200px) {
+    .role-card-column {
+        width: 25%;
+    }
+}
+
+.btn-gold {
+    background-color: var(--gold-accent);
+    border-color: var(--gold-accent);
+    color: #ffffff;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+    background-color: var(--gold-hover);
+    border-color: var(--gold-hover);
+    color: #ffffff;
+}
+
+.btn-dark-teal {
+    background-color: var(--teal-deep);
+    border-color: var(--teal-deep);
+    color: #ffffff;
+    border-radius: 50px;
+    transition: all 0.2s ease;
+}
+
+.btn-dark-teal:hover {
+    background-color: var(--teal-darker);
+    border-color: var(--teal-darker);
+    color: #ffffff;
+}
+
+.btn-outline-dark-teal {
+    border: 1.5px solid var(--teal-deep);
+    color: var(--teal-deep);
+    border-radius: 50px;
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-dark-teal:hover {
+    background-color: var(--teal-deep);
+    color: #ffffff;
+}
+
+
+.form-control,
+.form-select {
+    border-radius: 12px;
+    border: 1px solid var(--border-soft);
+    padding: 0.6rem 0.9rem;
+    font-size: var(--font-size-sm);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--teal-deep);
+    box-shadow: 0 0 0 0.2rem rgba(57, 85, 82, 0.15);
+}
+
+.form-check-input:checked {
+    background-color: var(--gold-accent);
+    border-color: var(--gold-accent);
+}
+
+@media (min-width: 768px) {
+    .border-start-md {
+        border-left: 1px dashed var(--border-soft);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .app-shell > .d-flex {
+        flex-direction: column;
+    }
+
+    .sidebar-panel {
+        width: 100%;
+        min-width: 100%;
+        height: auto;
+        position: relative;
+        padding: 1.25rem !important;
+    }
+
+    .profile-avatar {
+        width: 52px;
+        height: 52px;
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem !important;
+    }
+}
+
+
+.insights-edge-tab {
+    position: fixed;
+    right: 0;
+    top: 46%;
+    transform: translateY(-50%);
+    z-index: 1030;
+    background-color: var(--teal-deep);
+    color: #ffffff;
+    border: 2px solid var(--gold-accent);
+    border-right: none;
+    border-radius: 14px 0 0 14px;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: -4px 4px 16px rgba(31, 46, 44, 0.22);
+    cursor: pointer;
+}
+
+.insights-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 32, 30, 0.45);
+    z-index: 1040;
+}
+
+.insights-drawer {
+    position: fixed;
+    top: 0;
+    right: -340px;
+    width: 84%;
+    max-width: 330px;
+    height: 100vh;
+    background-color: var(--bg-canvas);
+    z-index: 1050;
+    box-shadow: -6px 0 24px rgba(0, 0, 0, 0.18);
+    transition: right 0.28s ease;
+}
+
+.insights-drawer.open {
+    right: 0;
+}
+
+.risk-track {
+    width: 100%;
+    height: 12px;
+    background-color: #e2e8e6;
+}
+
+.risk-fill {
+    transition: width 0.5s ease, background-color 0.3s ease;
+}
+
